@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matchbox</title>
+<script>
+const segs = location.pathname.split('/').filter(Boolean);
+const base = segs.length > 1 ? '/' + segs[0] + '/' : '/';
+const route = segs.length > 1 ? segs.slice(1).join('/') : (segs[0] || '');
+location.replace(base + '?p=' + encodeURIComponent(route) + location.hash);
+</script>
+</head>
+<body></body>
+</html>
