@@ -96,5 +96,10 @@ document.addEventListener('click',e=>{
   if(x==='skip'){D.profile=D.profile||{};close();save();return}
   if(x==='survey')return startSurvey();
 });
-addEventListener('DOMContentLoaded',()=>{personalise();applyPrefs();draw();if(!D.profile)startSurvey()});
+addEventListener('DOMContentLoaded',()=>{
+  personalise();applyPrefs();
+  const show=draw;
+  draw=(...args)=>{show(...args);if(tab==='Wardrobe'&&!D.profile&&!gate)startSurvey()};
+  draw();
+});
 })();
