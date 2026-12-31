@@ -1,7 +1,7 @@
 /* Matchbox survey and sync key. No accounts. Load this BEFORE the main <script>. */
 (()=>{
-const SUPABASE_URL='';      // e.g. https://abcd1234.supabase.co
-const SUPABASE_KEY='';      // the public "anon" / "publishable" key. NEVER the service_role key.
+const SUPABASE_URL='https://whvgvcacaozbocxxkzie.supabase.co';      // e.g. https://abcd1234.supabase.co
+const SUPABASE_KEY='sb_publishable_-GmtVjgs-uR2B3XSr35RdQ_qC_OLQpA';      // the public "anon" / "publishable" key. NEVER the service_role key.
 
 const K='matchbox',SYNC='matchbox_key';
 const empty=()=>({items:[],saved:[],cal:{},likes:[],gen:0});
