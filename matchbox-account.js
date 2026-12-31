@@ -1,7 +1,7 @@
 /* Matchbox accounts, survey and sync. Load this BEFORE the main <script>. */
 (()=>{
-const SUPABASE_URL='';      // e.g. https://abcd1234.supabase.co
-const SUPABASE_KEY='';      // the public "anon" / "publishable" key. NEVER the service_role key.
+const SUPABASE_URL='https://whvgvcacaozbocxxkzie.supabase.co';      // e.g. https://abcd1234.supabase.co
+const SUPABASE_KEY='sb_publishable_-GmtVjgs-uR2B3XSr35RdQ_qC_OLQpA';      // the public "anon" / "publishable" key. NEVER the service_role key.
 
 const START=new URL(location.href);           // captured before the app rewrites the URL
 const ON=!!(SUPABASE_URL&&SUPABASE_KEY),K='matchbox',OWNER='matchbox_owner',DIRTY='matchbox_dirty';
