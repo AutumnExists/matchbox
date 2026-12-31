@@ -76,9 +76,37 @@ label:not(.sw)>input:checked::after{content:'✓';font-weight:700;color:#3d2817}
 .tile[data-id=Statistics]::before{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2048%27%20fill%3D%27none%27%20stroke%3D%27%23d9741f%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%208c1%2011%200%2022%201%2031%2010%201%2020%200%2031%201M17%2033v-9M25%2033V15M33%2033V21%27/%3E%3C/svg%3E") center/42px no-repeat,radial-gradient(circle at 35% 25%,#fff 8%,#ffe4bb 40%,#ffbd78)}
 .tile[data-id=Missing]::before{content:"";background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2048%27%20fill%3D%27none%27%20stroke%3D%27%23d9741f%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%2016h9c-3-9%2011-9%208%200h11v8c9-3%209%2011%200%208v9H10c1-9-1-17%200-25%27/%3E%3C/svg%3E") center/42px no-repeat,radial-gradient(circle at 35% 25%,#fff 8%,#ffe4bb 40%,#ffbd78)}
 .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:4px 0 14px}.types button{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:18px;padding:8px 4px;font-size:13px;line-height:1.3}.types .ic{width:34px;height:34px;margin:0}
+#topload{position:fixed;top:0;left:0;right:0;height:3.5px;z-index:40;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .2s}
+#topload.on{opacity:1}
+#topload::after{content:"";display:block;height:100%;width:45%;border-radius:9px;background:linear-gradient(90deg,transparent,#ff9d3b,#ffd08a,transparent);animation:slidebar 1s ease-in-out infinite}
+@keyframes slidebar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+#splash{position:fixed;inset:0;z-index:50;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;transition:opacity .35s ease,visibility .35s ease}
+#splash.off{opacity:0;visibility:hidden;pointer-events:none}
+#splash img{width:108px;height:auto;animation:float 2.4s ease-in-out infinite}
+#splash .brand{font-size:2rem;color:var(--t)}
+#splash small{font-size:14px;color:var(--mu)}
+.dots{display:inline-flex;gap:8px;margin-top:4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:linear-gradient(#ffd08a,#f59a45);animation:dotb .9s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.16s}.dots i:nth-child(3){animation-delay:.32s}
+@keyframes dotb{0%,80%,100%{transform:translateY(0) scale(.85);opacity:.55}40%{transform:translateY(-8px) scale(1.1);opacity:1}}
+.spin{width:26px;height:26px;border-radius:50%;border:3.5px solid #FFE4BA;border-top-color:#f08826;animation:rot .75s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.aiload{display:flex;flex-direction:column;gap:8px;background:#fffcf3;border:1.5px solid #FFE4BA;border-radius:18px;padding:12px 14px;margin:0 auto 12px;max-width:420px;box-shadow:0 6px 16px #8a532814}
+.aiload-top{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;font-weight:700;color:var(--t)}
+.pbar{height:8px;border-radius:999px;background:#FFEBCB;overflow:hidden;position:relative}
+.pbar u{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffbc70,#f08826);transition:width .25s ease}
+.pbar.ind u{width:42%!important;animation:slidebar 1.15s ease-in-out infinite}
+.aidone{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#FFEBCB;color:var(--t);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;margin:0 auto 10px}
+.loadcard{display:flex;align-items:center;justify-content:center;gap:12px;padding:24px 16px;font-weight:700;color:var(--t)}
+#view{position:relative;overflow:hidden;border-radius:16px}
+#view.scanning::after{content:"";position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(180deg,transparent,rgba(255,179,102,.34),rgba(245,154,69,.52),transparent);border-bottom:2.5px solid #f08826;pointer-events:none;animation:scan 1.5s ease-in-out infinite}
+@keyframes scan{0%{transform:translateY(-100%)}50%{transform:translateY(220%)}100%{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){#splash img,.dots i,.spin,#topload::after,.pbar.ind u,#view.scanning::after{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-label="Loading Matchbox"><img id="slogo" alt="Matchbox"><div class="brand">matchbox</div><div class="dots"><i></i><i></i><i></i></div><small>Preparing your wardrobe…</small></div>
+<div id="topload" aria-hidden="true"></div>
 <nav></nav><main></main>
 <script src="matchbox-account.js"></script>
 <script>
@@ -201,7 +229,10 @@ const MORE=['Missing','Calendar','Saved','Statistics'];
 V.More=()=>`<h1>More</h1><div class="grid">${[['Missing','Missing Piece','Style what you own'],['Calendar','Calendar','Plan your week'],['Saved','Saved looks',D.saved.length+' saved'],['Statistics','Stats','See what you wear']].map(([k,n,d])=>`<button class="tile" data-a="go" data-id="${k}"><h2>${n}</h2>${d}</button>`).join('')}</div>`;
 const list=()=>{const a=D.items.filter(i=>(!cat||cat==='All clothing'||i.cat===cat||typeOf(i)===cat)&&(fcol==='All colors'||i.color===fcol)&&(fsty==='All styles'||i.style===fsty)&&(i.name+' '+(i.detail||'')).toLowerCase().includes(q.toLowerCase())).reverse();
 const key={Name:i=>i.name,Color:i=>i.color,Style:i=>i.style,Type:typeOf}[sort];if(key)a.sort((x,y)=>key(x).localeCompare(key(y)));return !a.length&&D.items.length?'<p>Nothing matches those filters.</p>':grid(a)};
-let shown='';function draw(fromPop=false){$('main').dataset.tab=tab;stopCam();const fresh=shown!==tab;if(fresh){if(shown&&!fromPop){try{history.pushState({tab},'',tabUrl(tab))}catch(e){}}document.title=tab==='Home'?'Matchbox - Your Wardrobe, Your Outfits.':'Matchbox · '+tab;if(shown)scrollTo(0,0);shown=tab;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('main').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})}$('nav').innerHTML='<button class="brand" data-a="go" data-id="Home" aria-label="Matchbox home"><img src="'+LOGO+'" alt="">matchbox</button>'+[['Wardrobe','Wardrobe'],['Create','Create'],['Swipe','Swipe'],['More','More'],['Settings','Settings']].map(([k,n])=>`<button class="${k===tab||k==='More'&&MORE.includes(tab)?'on':''}" data-a="go" data-id="${k}">${n}</button>`).join('');$('main').innerHTML=V[tab]();if(fresh&&tab==='Home')reveal()}
+let shown='',barTimer=null;
+function pulseBar(ms=380){const b=$('#topload');if(!b)return;b.classList.add('on');clearTimeout(barTimer);if(ms>0)barTimer=setTimeout(()=>b.classList.remove('on'),ms)}
+function stopBar(){clearTimeout(barTimer);$('#topload')?.classList.remove('on')}
+function draw(fromPop=false){$('main').dataset.tab=tab;stopCam();const fresh=shown!==tab;if(fresh){if(shown&&!fromPop){try{history.pushState({tab},'',tabUrl(tab))}catch(e){}}document.title=tab==='Home'?'Matchbox - Your Wardrobe, Your Outfits.':'Matchbox · '+tab;if(shown){scrollTo(0,0);pulseBar(340)}shown=tab;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('main').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})}$('nav').innerHTML='<button class="brand" data-a="go" data-id="Home" aria-label="Matchbox home"><img src="'+LOGO+'" alt="">matchbox</button>'+[['Wardrobe','Wardrobe'],['Create','Create'],['Swipe','Swipe'],['More','More'],['Settings','Settings']].map(([k,n])=>`<button class="${k===tab||k==='More'&&MORE.includes(tab)?'on':''}" data-a="go" data-id="${k}">${n}</button>`).join('');$('main').innerHTML=V[tab]();if(fresh&&tab==='Home')reveal()}
 let io;
 function reveal(){io?.disconnect();if(typeof IntersectionObserver==='undefined'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 io=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,n)=>{const t=x.target;io.unobserve(t);t.style.opacity='';t.animate([{opacity:0,transform:'translateY(70px) scale(.92)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:800,delay:n*130,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}),{threshold:.2});
@@ -327,8 +358,16 @@ async function getClip(onProg){
  if(!clipLoading){
   clipLoading=(async()=>{
    const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
-   if(T.env){T.env.allowLocalModels=false;if(T.env.backends?.onnx?.wasm){T.env.backends.onnx.wasm.numThreads=1;T.env.backends.onnx.wasm.proxy=false}}
-   const cb=d=>{if(d?.status==='progress'&&typeof d.progress==='number')onProg?.(Math.round(d.progress))};
+   if(T.env){T.env.allowLocalModels=false;T.env.useBrowserCache=true;if(T.env.backends?.onnx?.wasm){T.env.backends.onnx.wasm.numThreads=1;T.env.backends.onnx.wasm.proxy=false}}
+   const files={};
+   const cb=d=>{
+    if(!d)return;
+    const f=d.file||'m';
+    if(d.status==='progress'&&typeof d.progress==='number')files[f]=d.progress;
+    else if(d.status==='done')files[f]=100;
+    const vals=Object.values(files);
+    if(vals.length)onProg?.(Math.min(99,Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)));
+   };
    try{clipPipe=await T.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{dtype:'q8',progress_callback:cb})}
    catch(e){clipPipe=await T.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{progress_callback:cb})}
    return clipPipe;
@@ -345,7 +384,7 @@ function rankPairs(res,pairs){
  return Object.entries(sc).sort((a,b)=>b[1]-a[1]);
 }
 async function clipDetect(dataUrl,say){
- const clf=await getClip(pct=>say(`Loading clothing detector (${pct}%) — first time only…`));
+ const clf=await getClip(pct=>say(`Downloading smart detector (${pct}%) — first time only…`,pct));
  say('Analyzing garment shape and details…');
  const active=['upper','lower',...(D.show?.shoes?['shoes']:[]),...(D.show?.acc?['acc']:[])];
  const gRes=await clf(dataUrl,active.map(k=>CLIP_GROUPS[k].prompt));
@@ -374,7 +413,25 @@ function showSuggestions(alts,chosen){
  const rest=(alts||[]).filter(t=>TYPES[t]&&t!==chosen).slice(0,2);
  box.innerHTML=rest.length?`<small>Or did you mean:</small>${rest.map(t=>`<button data-a="type" data-id="${t}">${t}</button>`).join('')}`:'';
 }
-function applyDetected(r,say){
+function setAiUI(el,mode,text,pct=null){
+ if(!el||!el.isConnected)return;
+ const v=$('#view');
+ if(mode==='loading'){
+  v?.classList.add('scanning');
+  pulseBar(0);
+  const det=typeof pct==='number'&&pct>0&&pct<100;
+  el.innerHTML=`<div class="aiload"><div class="aiload-top"><span class="spin" aria-hidden="true"></span><span>${esc(text)}</span></div><div class="pbar${det?'':' ind'}"><u style="width:${det?pct:42}%"></u></div></div>`;
+ }else if(mode==='done'){
+  v?.classList.remove('scanning');
+  stopBar();
+  el.innerHTML=`<span class="aidone">✓ ${esc(text)}</span>`;
+ }else{
+  v?.classList.remove('scanning');
+  stopBar();
+  el.innerHTML=text?`<small>${esc(text)}</small>`:'';
+ }
+}
+function applyDetected(r,done){
  const t=normType(r.type),c=normColor(r.color),f=normKey(['Tight','Regular','Baggy'],r.fit),s=normKey(STY,r.style),fm=normKey(FORM,r.formality);
  const alts=[t,...(r.alts||[]).map(normType)].filter((v,i,a)=>v&&a.indexOf(v)===i);
  if(t&&!picked){$('#type').value=t;openCat=null}
@@ -386,10 +443,13 @@ function applyDetected(r,say){
  if(hood===null&&typeof r.hood==='boolean')hood=r.hood;
  rename();
  showSuggestions(alts,curType);
- say(t?`Detected ${curType.toLowerCase()}. Tap any option if you want to adjust it.`:'Could not confidently detect the type. Choose one below.');
+ done(t?'done':'warn',t?`Detected ${curType.toLowerCase()} — tap below to adjust`:'Could not confidently detect the type. Choose one below.');
 }
-async function identify(blob,dataUrl){const shot=orig,el=$('#aist');if(!el||(edit&&$('#type')?.value))return;const say=t=>{if(el.isConnected)el.textContent=t};
+async function identify(blob,dataUrl){const shot=orig,el=$('#aist');if(!el||(edit&&$('#type')?.value))return;
+const say=(t,pct=null)=>setAiUI(el,'loading',t,pct);
+const done=(mode,t)=>setAiUI(el,mode,t);
 const sug=$('#aisug');if(sug)sug.innerHTML='';
+say('Detecting clothing type…');
 try{
  const ai=await window.claude?.use('sample');
  if(ai&&(await ai.limits()).images){
@@ -417,7 +477,7 @@ Reply with ONLY JSON: {"type","alts","color","style","formality","fit","detail",
 - detail: up to 4 words naming a logo, graphic, lettering, or stripe, or "" if plain
 - hood: boolean, true if the garment has a hood.`,{images:[blob],modelTier:'complex'});
   if(shot!==orig||!el.isConnected)return;
-  applyDetected(r,say);
+  applyDetected(r,done);
   return;
  }
 }catch(e){}
@@ -425,10 +485,10 @@ try{
  say('Loading smart clothing detector…');
  const r=await clipDetect(dataUrl,say);
  if(shot!==orig||!el.isConnected)return;
- applyDetected(r,say);
+ applyDetected(r,done);
 }catch(e){
  if(shot!==orig||!el.isConnected)return;
- say('Auto-detect is unavailable offline. Choose the clothing type below.');
+ done('warn','Auto-detect is unavailable offline. Choose the clothing type below.');
 }}
 let photo='',adding=false,sel=day(new Date());
 function detectColor(g,w,h){
@@ -448,16 +508,23 @@ function detectColor(g,w,h){
  const dist=hex=>{const c=[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16)),rm=(c[0]+v[0])/2;return(2+rm/256)*(c[0]-v[0])**2+4*(c[1]-v[1])**2+(2+(255-rm)/256)*(c[2]-v[2])**2};
  return Object.keys(COL).sort((a,b)=>dist(COL[a])-dist(COL[b]))[0];
 }
-function readPhoto(f){const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,320/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.75);
-picked=false;hood=null;$('#color').value=detectColor(g,c.width,c.height);URL.revokeObjectURL(u);orig=photo;$('#view').innerHTML=preview(photo);rename();const big=document.createElement('canvas'),z=Math.min(1,1024/Math.max(im.width,im.height));big.width=Math.max(1,Math.round(im.width*z));big.height=Math.max(1,Math.round(im.height*z));big.getContext('2d').drawImage(im,0,0,big.width,big.height);const dataUrl=big.toDataURL('image/jpeg',.9);big.toBlob(b=>identify(b,dataUrl),'image/jpeg',.92)};im.onerror=()=>alertBox('That file could not be read. Try a JPG or PNG.');im.src=u}
+function readPhoto(f){const box=$('#view');if(box)box.innerHTML='<div class="loadcard"><span class="spin" aria-hidden="true"></span><span>Preparing photo…</span></div>';pulseBar(0);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,320/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.75);
+picked=false;hood=null;$('#color').value=detectColor(g,c.width,c.height);URL.revokeObjectURL(u);orig=photo;$('#view').innerHTML=preview(photo);rename();const big=document.createElement('canvas'),z=Math.min(1,1024/Math.max(im.width,im.height));big.width=Math.max(1,Math.round(im.width*z));big.height=Math.max(1,Math.round(im.height*z));big.getContext('2d').drawImage(im,0,0,big.width,big.height);const dataUrl=big.toDataURL('image/jpeg',.9);big.toBlob(b=>identify(b,dataUrl),'image/jpeg',.92)};im.onerror=()=>{URL.revokeObjectURL(u);stopBar();alertBox('That file could not be read. Try a JPG or PNG.')};im.src=u}
 let sure=false,stream=null;
 function preview(src){return src?`<img src="${src}" alt="Your photo">`:'<p><b>Show us the piece</b><br><small>Lay it flat in good light.</small></p>'}
 const stopCam=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null};
-async function openCam(){stopCam();const box=$('#view');box.innerHTML='<p>Opening your camera…</p>';
+async function openCam(){stopCam();const box=$('#view');box.innerHTML='<div class="loadcard"><span class="spin" aria-hidden="true"></span><span>Opening your camera…</span></div>';
 try{sessionStorage.setItem('mbcam',edit||'new')}catch(e){}
 try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});try{sessionStorage.removeItem('mbcam')}catch(e){}if(!box.isConnected)return st.getTracks().forEach(t=>t.stop());stream=st;box.innerHTML='<video autoplay playsinline muted></video><button class="p" data-a="shoot">Capture</button>';box.firstChild.srcObject=st}
 catch(e){box.innerHTML=`<p role="alert"><b>${e.name==='NotFoundError'?'No camera found on this device.':'The camera is not available yet.'}</b><br><small>Allow camera access when asked, then select Take a photo again. If nothing asks, open this page in your web browser instead of the app.</small></p>`}}
 function shoot(){const v=$('#view video');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);stopCam();c.toBlob(readPhoto,'image/jpeg')}
+function runWithLoader(fn,msg='Matching your wardrobe…'){
+ pulseBar(0);
+ tab='Create';res=[];draw();
+ const g=$('main .grid.wide');
+ if(g)g.innerHTML=`<div class="card loadcard"><span class="spin" aria-hidden="true"></span><span>${esc(msg)}</span></div>`;
+ setTimeout(()=>{fn();save();draw();stopBar();if(!res.length)alertBox('No outfit found. You need at least one available top and bottom.')},180);
+}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id,k}=b.dataset,o=res[k];
 if(a==='cam'){openCam();return}
 if(a==='shoot')return shoot();
@@ -474,9 +541,9 @@ if(a==='go'){hood=null;openCat=null;picked=false;tip=null;adding=false;tab=id;ed
 if(a==='add'||a==='more'){const type=$('#type').value;if(!type)return alertBox('Choose the type of clothing first.');const[c,f,y]=TYPES[type],color=$('#color').value,v={id:edit||'i'+Date.now(),type,cat:c,color,detail:$('#detail').value.trim(),hood:c==='Outerwear'&&hoodNow(type),name:unique($('#name').value.trim()||autoName(color,type,$('#detail').value.trim()),D.items.filter(i=>i.id!==edit).map(i=>i.name)),fav:$('#fav').checked,img:photo||by(edit)?.img||'',fit:$('#fit').value,style:$('#style')?.value||guess.style||y,formality:$('#formality')?.value||guess.formality||f};const n=D.items.findIndex(i=>i.id===edit);n<0?D.items.push(v):D.items[n]=v;edit=null;photo='';guess={};adding=a==='more';openCat=null;picked=false;hood=null;tip=v.id}
 if(a==='edit'){hood=null;openCat=null;picked=false;edit=id;tab='Wardrobe';scrollTo(0,0)}
 if(a==='del'){D.items=D.items.filter(i=>i.id!==edit);if(anchor===edit)anchor=null;edit=null;res=[]}
-if(a==='with'){anchor=id;tab='Create';res=['Top','Bottom','Outerwear','Shoes','Accessory'].includes(by(id).cat)?generate(false,[id]):[]}
+if(a==='with'){anchor=id;runWithLoader(()=>{res=['Top','Bottom','Outerwear','Shoes','Accessory'].includes(by(id).cat)?generate(false,[id]):[]},'Finding pieces that pair well…');return}
 if(a==='clear'){anchor=null;res=[]}
-if(a==='gen'||a==='surprise'){res=generate(a==='surprise',anchor?[anchor]:[]);tab='Create'}
+if(a==='gen'||a==='surprise'){runWithLoader(()=>{res=generate(a==='surprise',anchor?[anchor]:[])},a==='surprise'?'Picking a surprise look…':'Matching outfits for you…');return}
 if(a==='today'){const r=generate();if(r[0])D.today={d:day(new Date()),ids:r[0].ids};else{tab='Create';res=[]}}
 if(a==='lock'){o.locked=o.locked.includes(id)?o.locked.filter(x=>x!==id):[...o.locked,id]}
 if(a==='regen'){const n=generate(true,o.locked)[0];if(!n)return alertBox('No other combination works with those locks.');res[k]=n}
@@ -533,7 +600,9 @@ D.saved.forEach(o=>{const x=o.ids.map(by).filter(Boolean);if(x.length&&/ look \d
 D.items.forEach(i=>{if(['Hoodie','Sweater'].includes(typeOf(i)))i.cat='Outerwear'});
 D.items.forEach(i=>{if(i.type==='Shirt'||!i.type&&/(^| )shirt$/i.test(i.name)){i.type='Collared shirt';i.name=i.name.replace(/(^| )shirt$/i,(m,a)=>a+(a?'collared shirt':'Collared shirt'))}});
 try{history.replaceState({tab},'',tabUrl(tab))}catch(e){}
+const slogo=$('#slogo');if(slogo)slogo.src=LOGO;
 draw();
+Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,450))]).then(()=>setTimeout(()=>{const sp=$('#splash');if(sp){sp.classList.add('off');setTimeout(()=>sp.remove(),400)}},260));
 </script>
 </body>
 </html>
