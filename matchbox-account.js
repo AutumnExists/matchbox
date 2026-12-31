@@ -9,12 +9,19 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 
 const css=document.createElement('style');
-css.textContent=`.gate{position:fixed;inset:0;z-index:99;background:#FFF8E6;overflow:auto;padding:32px 16px}
-.gate .card{max-width:460px;margin:0 auto;text-align:center}.gate .row{justify-content:center}`;
+css.textContent=`.gate{position:fixed;inset:0;z-index:99;display:flex;overflow:auto;padding:24px 16px;background:#3d281740;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.gate .card{width:100%;max-width:460px;margin:auto;text-align:center;box-shadow:0 20px 50px #3d281755}.gate .row{justify-content:center}`;
 document.head.append(css);
 let gate=null;
-function screen(html){if(!gate){gate=document.createElement('div');gate.className='gate';document.body.append(gate);document.body.style.overflow='hidden'}
-  gate.innerHTML=`<div class="card">${html}</div>`;gate.scrollTop=0}
+function screen(html){
+  const fresh=!gate;
+  if(fresh){gate=document.createElement('div');gate.className='gate';document.body.append(gate);document.body.style.overflow='hidden'}
+  gate.innerHTML=`<div class="card">${html}</div>`;gate.scrollTop=0;
+  if(fresh&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    gate.animate([{opacity:0},{opacity:1}],350);
+    gate.firstElementChild.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});
+  }
+}
 function close(){gate?.remove();gate=null;document.body.style.overflow=''}
 const note=t=>{const m=document.querySelector('#syncmsg');if(m)m.textContent=t};
 
